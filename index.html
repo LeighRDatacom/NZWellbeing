@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Wellbeing & Infrastructure Strategy</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef3ff;
+      --text: #17324d;
+      --muted: #5c7088;
+      --border: #dbe4f0;
+      --primary: #0f5bd8;
+      --primary-2: #073b8a;
+      --accent: #2d8f6f;
+      --shadow: 0 10px 30px rgba(10, 35, 66, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      color: var(--text);
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f5bd8 0%, #073b8a 100%);
+      color: white;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: rgba(255,255,255,0.92);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary-2);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 350px;
+      gap: 22px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header h2,
+    .talking-header h2,
+    .main-header h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .sidebar-header p,
+    .talking-header p,
+    .main-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .nav-list {
+      padding: 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      margin-bottom: 8px;
+    }
+
+    .nav-btn.active {
+      background: var(--surface-2);
+      border-color: #cfe0ff;
+      color: var(--primary-2);
+    }
+
+    .main-panel {
+      min-height: 720px;
+      overflow: hidden;
+    }
+
+    .main-header,
+    .talking-header {
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .content h3 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 0;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .card h4 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .card ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .timeline-item {
+      border-left: 4px solid var(--primary);
+      background: #fbfdff;
+      border-radius: 0 16px 16px 0;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .talking-panel {
+      position: sticky;
+      top: 20px;
+      overflow: hidden;
+    }
+
+    .talking-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .talking-box {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 230px;
+      line-height: 1.6;
+      color: var(--text);
+      font-size: 15px;
+      white-space: pre-line;
+    }
+
+    .talking-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .talking-controls button {
+      background: var(--surface-2);
+      color: var(--primary-2);
+      border: 1px solid #cfe0ff;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f1f6ff;
+      color: var(--primary-2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .slider-group {
+      margin: 14px 0;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .funding-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .funding-total {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-2);
+    }
+
+    .funding-status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack-bar {
+      display: flex;
+      width: 100%;
+      height: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      margin-top: 14px;
+      background: #e9eef7;
+      border: 1px solid var(--border);
+    }
+
+    .stack-segment {
+      height: 100%;
+    }
+
+    .seg-borrow { background: #0f5bd8; }
+    .seg-local { background: #2d8f6f; }
+    .seg-private { background: #7d58d6; }
+    .seg-welfare { background: #f0a63a; }
+
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1120px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar,
+      .talking-panel {
+        position: static;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 16px; }
+      .grid-2,
+      .talking-controls { grid-template-columns: 1fr; }
+      .content h3 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Interactive concept app</div>
+        <h1>NZ Wellbeing & Infrastructure Strategy</h1>
+        <p>
+          A connected national model linking healthy homes, resilient infrastructure, workforce development,
+          graduate pathways, and long-term wellbeing. Built as a simple app you can talk through section by section.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="setSection('overview')">Start with Overview</button>
+          <button class="btn-secondary" onclick="cycleTalkingPoints()">Show Talking Points</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div>
+          <h3>Core idea</h3>
+          <p>
+            Stop treating housing, health, education, and employment as separate problems. Design them as one connected system.
+          </p>
+        </div>
+        <div class="chips">
+          <span class="chip">Healthy homes</span>
+          <span class="chip">Resilient infrastructure</span>
+          <span class="chip">Earn while you learn</span>
+          <span class="chip">Beyond 3-year cycles</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel sidebar">
+        <div class="sidebar-header">
+          <h2>Sections</h2>
+          <p>Click through the strategy like a conversation flow.</p>
+        </div>
+        <div class="nav-list" id="navList"></div>
+      </aside>
+
+      <main class="panel main-panel">
+        <div class="main-header">
+          <h2 id="mainTitle">Overview</h2>
+          <p id="mainSubtitle">The big picture and why this matters now.</p>
+        </div>
+        <div class="content" id="contentArea"></div>
+      </main>
+
+      <aside class="panel talking-panel">
+        <div class="talking-header">
+          <h2>Talking mode</h2>
+          <p>Use this panel as your prompt card while you speak.</p>
+        </div>
+        <div class="talking-body">
+          <div class="talking-box" id="talkingBox"></div>
+          <div class="talking-controls">
+            <button onclick="prevTalkingPoint()">Previous point</button>
+            <button onclick="nextTalkingPoint()">Next point</button>
+            <button onclick="copyTalkingText()">Copy talking point</button>
+            <button onclick="cycleTalkingPoints()">Refresh prompt</button>
+          </div>
+          <div class="footer-note">
+            This is a concept app, not a formal policy cost model. It is designed to help shape a discussion, not replace detailed engineering, funding, or legislative work.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const sections = {
+      roi: {
+        title: 'Return on Investment',
+        subtitle: 'Where the value comes back to the country over time.',
+        talking: [
+          'The key point is that this is not just spending. It is spending to reduce future cost and increase future capability. That is the ROI story.',
+          'Some returns show up as savings, like lower hospital demand, less disaster recovery, and lower long-term welfare pressure. Other returns show up as gains, like higher productivity, retained talent, and stronger regional economies.',
+          'You do not need a perfect dollar figure on day one to make the case. You need a credible framework that shows where money is currently being lost, and where value would be recovered over time.'
+        ],
+        content: `
+          <div class="section-tag">ROI logic</div>
+          <h3>This is not just cost. It is avoided cost plus future economic gain.</h3>
+          <p class="lead">A national wellbeing and infrastructure programme creates value in two ways: by reducing the money already lost through poor housing, poor health, repeated damage, and underemployment; and by increasing national capability through stronger workforce participation, productivity, and talent retention.</p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Where money is saved</h4>
+              <ul>
+                <li>Lower hospital and health system pressure from better housing and reduced stress</li>
+                <li>Reduced disaster recovery and repair costs from stronger infrastructure</li>
+                <li>Lower long-term welfare and emergency support costs as more people move into work</li>
+                <li>Reduced homelessness and housing crisis response costs</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Where money is gained</h4>
+              <ul>
+                <li>Higher productivity from healthier, more stable workers</li>
+                <li>Retention of NZ-trained talent that would otherwise leave</li>
+                <li>Stronger regional economies when people work where they live</li>
+                <li>Long-term domestic capability rather than recurring dependence on external labour</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card">
+              <h4>ROI framing</h4>
+              <p>This model can be explained simply: New Zealand is already paying for the consequences of underinvestment. A national programme shifts some of that spending upfront so the country pays less later and performs better in the meantime.</p>
+              <div class="chips">
+                <span class="chip">Avoided health costs</span>
+                <span class="chip">Less recovery spend</span>
+                <span class="chip">More taxpayers</span>
+                <span class="chip">Retained talent</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Interactive ROI lens</h4>
+              <p class="lead" style="margin-bottom:16px;">Adjust the sliders to show where you think the strongest return sits.</p>
+
+              <div class="slider-group">
+                <label><span>Avoided public cost</span><strong id="costVal">35%</strong></label>
+                <input type="range" min="0" max="100" value="35" id="costSlider" oninput="updateRoiMix()" />
+              </div>
+
+              <div class="slider-group">
+                <label><span>Productivity & tax uplift</span><strong id="productivityVal">30%</strong></label>
+                <input type="range" min="0" max="100" value="30" id="productivitySlider" oninput="updateRoiMix()" />
+              </div>
+
+              <div class="slider-group">
+                <label><span>Talent retention & capability</span><strong id="talentVal">20%</strong></label>
+                <input type="range" min="0" max="100" value="20" id="talentSlider" oninput="updateRoiMix()" />
+              </div>
+
+              <div class="slider-group">
+                <label><span>Regional economic strength</span><strong id="regionalVal">15%</strong></label>
+                <input type="range" min="0" max="100" value="15" id="regionalSlider" oninput="updateRoiMix()" />
+              </div>
+
+              <div class="funding-summary">
+                <div class="funding-total" id="roiTotal">Total: 100%</div>
+                <div class="funding-status" id="roiStatus">Balanced example ROI story</div>
+              </div>
+
+              <div class="stack-bar" aria-hidden="true">
+                <div class="stack-segment seg-borrow" id="segCost" style="width:35%"></div>
+                <div class="stack-segment seg-local" id="segProductivity" style="width:30%"></div>
+                <div class="stack-segment seg-private" id="segTalent" style="width:20%"></div>
+                <div class="stack-segment seg-welfare" id="segRegional" style="width:15%"></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      funding: {
+        title: 'How We Fund It',
+        subtitle: 'A blended funding model rather than a single source.',
+        talking: [
+          'The honest answer is that a programme like this is funded through a stack, not one magic pot. Borrowing would be part of it, but so would reprioritised spending, local funding tools, private-sector participation, and gradual labour-market savings.',
+          'The key point is that welfare savings help over time, but they do not fund the build upfront. The government still has to invest first if it wants the long-term payoff.',
+          'This becomes easier to explain when you show it as a funding mix. The question is not whether one source covers everything. The question is what the right blend looks like.'
+        ],
+        content: `
+          <div class="section-tag">Funding mix</div>
+          <h3>Fund it like nation-building: with a blended model.</h3>
+          <p class="lead">A credible national programme would almost certainly need multiple funding sources working together. This is less about finding one perfect answer and more about designing a durable mix that can scale over time.</p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Likely funding levers</h4>
+              <ul>
+                <li>Crown borrowing for long-life assets</li>
+                <li>Reprioritised capital spending</li>
+                <li>Local government and targeted local funding</li>
+                <li>Private-sector co-funding and delivery partnerships</li>
+                <li>Gradual welfare savings as more people move into work</li>
+                <li>Optional targeted levy if protected revenue is needed</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Practical principle</h4>
+              <p>Borrow to build durable infrastructure. Use industry where it improves delivery. Recycle some labour-market savings over time. Keep the funding model visible and balanced so it feels like investment rather than drift.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <h4>Interactive funding mix</h4>
+            <p class="lead" style="margin-bottom:16px;">Move the sliders to test different funding scenarios. The total updates automatically.</p>
+
+            <div class="slider-group">
+              <label><span>Crown borrowing & capital reprioritisation</span><strong id="borrowVal">55%</strong></label>
+              <input type="range" min="0" max="100" value="55" id="borrowSlider" oninput="updateFundingMix()" />
+            </div>
+
+            <div class="slider-group">
+              <label><span>Local government / targeted local funding</span><strong id="localVal">20%</strong></label>
+              <input type="range" min="0" max="100" value="20" id="localSlider" oninput="updateFundingMix()" />
+            </div>
+
+            <div class="slider-group">
+              <label><span>Private-sector co-funding</span><strong id="privateVal">15%</strong></label>
+              <input type="range" min="0" max="100" value="15" id="privateSlider" oninput="updateFundingMix()" />
+            </div>
+
+            <div class="slider-group">
+              <label><span>Labour-market / welfare recycling over time</span><strong id="welfareVal">10%</strong></label>
+              <input type="range" min="0" max="100" value="10" id="welfareSlider" oninput="updateFundingMix()" />
+            </div>
+
+            <div class="funding-summary">
+              <div class="funding-total" id="fundingTotal">Total: 100%</div>
+              <div class="funding-status" id="fundingStatus">Balanced example mix</div>
+            </div>
+
+            <div class="stack-bar" aria-hidden="true">
+              <div class="stack-segment seg-borrow" id="segBorrow" style="width:55%"></div>
+              <div class="stack-segment seg-local" id="segLocal" style="width:20%"></div>
+              <div class="stack-segment seg-private" id="segPrivate" style="width:15%"></div>
+              <div class="stack-segment seg-welfare" id="segWelfare" style="width:10%"></div>
+            </div>
+
+            <div class="chips" style="margin-top:14px;">
+              <span class="chip">Borrowing builds upfront capacity</span>
+              <span class="chip">Local funding links to local benefit</span>
+              <span class="chip">Private sector adds delivery depth</span>
+              <span class="chip">Welfare savings phase in later</span>
+            </div>
+          </div>
+        `
+      },
+      overview: {
+        title: 'Overview',
+        subtitle: 'The big picture and why this matters now.',
+        talking: [
+          'New Zealand is investing in people and reacting to crises, but not connecting the system. We educate people, but do not always create pathways into work. We rebuild after damage, but still underinvest in prevention.',
+          'The core idea is simple: healthy homes, resilient infrastructure, health, education, and employment all sit in one chain. If we treat them as separate problems, we keep paying more later.',
+          'This strategy is really about building the country and building the workforce at the same time.'
+        ],
+        content: `
+          <div class="section-tag">Why this matters</div>
+          <h3>New Zealand needs a connected system, not isolated fixes.</h3>
+          <p class="lead">We are spending money on education, health, disaster recovery, and social support, but too often those investments are not linked. The result is rising cost, lost capability, and avoidable stress across communities.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>What is happening now</h4>
+              <ul>
+                <li>Repeated storm damage and infrastructure strain</li>
+                <li>Young people struggling to move from education into work</li>
+                <li>Housing quality affecting physical and mental health</li>
+                <li>Government effort fragmented across short political cycles</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>The shift this strategy proposes</h4>
+              <ul>
+                <li>Move from reaction to prevention</li>
+                <li>Link housing, health, education, and employment</li>
+                <li>Build local capability instead of relying mainly on imported skills</li>
+                <li>Use long-term planning with regional delivery</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      foundation: {
+        title: 'Foundation: Healthy Homes',
+        subtitle: 'Why housing sits upstream of many other problems.',
+        talking: [
+          'Healthy homes are not a side issue. They are foundational. If people live in cold, damp, mouldy housing, that shows up in hospitals, schools, work performance, and family stress.',
+          'A dry, warm home supports physical health, mental health, and a sense of stability. That means housing quality is not just about shelter. It is about national wellbeing.',
+          'If we want better outcomes downstream, we start upstream with homes and the infrastructure that supports them.'
+        ],
+        content: `
+          <div class="section-tag">Foundation layer</div>
+          <h3>Healthy homes are a first-order priority.</h3>
+          <p class="lead">Dry, warm, functional housing supports physical health, mental wellbeing, learning, and workforce participation. Poor housing creates a stress cycle that can degrade confidence, energy, and opportunity over time.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Why this matters</h4>
+              <ul>
+                <li>Damp and mouldy homes contribute to illness and stress</li>
+                <li>Housing instability affects mood, attendance, and resilience</li>
+                <li>Children and families do better in warm, secure environments</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>What this requires</h4>
+              <ul>
+                <li>Better drainage and stormwater systems</li>
+                <li>Housing quality enforcement and upgrades</li>
+                <li>Long-term maintenance rather than patchwork fixes</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      infrastructure: {
+        title: 'National Infrastructure Programme',
+        subtitle: 'From repeated repair to long-term resilience.',
+        talking: [
+          'The case for infrastructure investment is not just engineering. It is economic. Repeated recovery, insurance pressure, business disruption, and household stress all add up.',
+          'The proposal is a long-term national upgrade programme for stormwater, drainage, and resilience, delivered regionally but designed to common standards.',
+          'The aim is not to gold-plate everything everywhere. It is to build to future risk, with scalable models that make delivery easier and faster.'
+        ],
+        content: `
+          <div class="section-tag">Prevention over recovery</div>
+          <h3>Invest early to avoid repeated damage and rising costs.</h3>
+          <p class="lead">New Zealand needs a long-term infrastructure programme focused on resilience. That means moving beyond local patching and toward national design standards, regional delivery, and future-focused planning.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Programme scope</h4>
+              <ul>
+                <li>Stormwater and drainage</li>
+                <li>Sewerage and water resilience</li>
+                <li>Urban flood mitigation</li>
+                <li>Supporting infrastructure around housing growth</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Delivery model</h4>
+              <ul>
+                <li>Central planning</li>
+                <li>Regional execution</li>
+                <li>Common design templates</li>
+                <li>Phased rollout based on risk and impact</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      tshirt: {
+        title: 'T-Shirt Sizing Model',
+        subtitle: 'Standardised templates to scale delivery across NZ.',
+        talking: [
+          'One of the strongest ideas here is using standardised models. A metro region does not need the same design as a rural district, but both can sit within a simple repeatable framework.',
+          'That reduces design complexity, speeds up training, and makes project management easier. It also means the country is not reinventing the wheel every time.',
+          'The practical version is a small set of national templates, adapted locally but consistent enough to scale.'
+        ],
+        content: `
+          <div class="section-tag">Scale through standardisation</div>
+          <h3>Use repeatable templates instead of starting from scratch each time.</h3>
+          <p class="lead">A national model can use a limited number of standard infrastructure approaches, each designed for a different type of place. This makes training, procurement, and oversight more manageable.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Example templates</h4>
+              <ul>
+                <li>Metro / large city</li>
+                <li>Regional town</li>
+                <li>Rural / low-density district</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Benefits</h4>
+              <ul>
+                <li>Faster planning</li>
+                <li>Reduced cost variability</li>
+                <li>Simpler training pathways</li>
+                <li>Better oversight and consistency</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      workforce: {
+        title: 'Workforce Pipeline',
+        subtitle: 'Build the workforce while building the country.',
+        talking: [
+          'The answer is not just to fund projects. It is to deliberately connect those projects to workforce development. That means school leavers, apprentices, graduates, and career changers all have visible entry points.',
+          'Instead of waiting for the workforce to somehow appear, the work itself becomes the training ground.',
+          'That is how you create domestic capability over time rather than permanent dependence on skills shortages.'
+        ],
+        content: `
+          <div class="section-tag">Earn while you learn</div>
+          <h3>Create a national pipeline from education into skilled work.</h3>
+          <p class="lead">Infrastructure delivery can be designed as a workforce platform. The work creates demand. The demand supports apprenticeships, graduate roles, and long-term career pathways.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Entry points</h4>
+              <ul>
+                <li>High school trade pathways</li>
+                <li>Apprenticeship expansion</li>
+                <li>Graduate engineering placements</li>
+                <li>Career-change retraining</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Outcome</h4>
+              <ul>
+                <li>More NZ workers with real experience</li>
+                <li>Clearer career ladders</li>
+                <li>Reduced youth unemployment</li>
+                <li>Stronger regional employment bases</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      graduates: {
+        title: 'Graduate & Apprenticeship Guarantee',
+        subtitle: 'Close the gap between education and first work.',
+        talking: [
+          'New Zealand often funds education, but does not fund the transition into work. That is where many young people get stuck.',
+          'A one-to-two-year first-job guarantee would not mean a guaranteed lifetime job. It would mean a structured start, real experience, and a fair bridge into the labour market.',
+          'That would reduce waste, help employers take juniors, and make the education investment count for more.'
+        ],
+        content: `
+          <div class="section-tag">From study to work</div>
+          <h3>Back the first step, not just the qualification.</h3>
+          <p class="lead">The current system often leaves graduates and apprentices stranded between study and employment. A structured first-job or first-placement guarantee would help turn training into capability.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>What it could include</h4>
+              <ul>
+                <li>1–2 year paid placements</li>
+                <li>Co-funded by government and industry</li>
+                <li>Rotations across design, delivery, and operations</li>
+                <li>Built-in supervision and mentoring</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Why it matters</h4>
+              <ul>
+                <li>Breaks the “no experience, no job” loop</li>
+                <li>Helps firms hire juniors with lower risk</li>
+                <li>Keeps more talent in New Zealand</li>
+                <li>Improves return on education spend</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      regional: {
+        title: 'Regional Model',
+        subtitle: 'Local pride, local work, national direction.',
+        talking: [
+          'A strong part of this idea is that people often want to contribute where they live. Local work creates identity, commitment, and visible purpose.',
+          'So the model should not feel like one giant central machine. It should feel regionally owned, but nationally supported.',
+          'That is how you get consistency without losing local relevance.'
+        ],
+        content: `
+          <div class="section-tag">Nationally aligned, regionally delivered</div>
+          <h3>People should be able to help build the place they live in.</h3>
+          <p class="lead">A regional delivery model strengthens local labour markets and gives communities visible ownership of long-term public works, while still working to a consistent national plan.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Regional delivery hubs</h4>
+              <ul>
+                <li>Coordinate local projects</li>
+                <li>Partner with councils and industry</li>
+                <li>Run apprenticeships and placements</li>
+                <li>Report into a national framework</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Benefits</h4>
+              <ul>
+                <li>Visible local opportunity</li>
+                <li>Better retention of young talent</li>
+                <li>Stronger regional economic identity</li>
+                <li>More practical programme management</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      governance: {
+        title: 'Governance Beyond 3-Year Cycles',
+        subtitle: 'Because 20-year problems cannot be solved in 3-year bursts.',
+        talking: [
+          'This kind of programme only works if it sits beyond short-term politics. Otherwise, priorities shift, momentum resets, and nothing gets built at the required scale.',
+          'So the governance model matters as much as the engineering model. There needs to be cross-party commitment, long-term funding discipline, and independent oversight.',
+          'The principle is simple: build something durable enough to outlast elections.'
+        ],
+        content: `
+          <div class="section-tag">Long-term commitment</div>
+          <h3>Put national priorities on a longer runway.</h3>
+          <p class="lead">Housing resilience, infrastructure renewal, and workforce development are long-horizon issues. They need durable national agreement, stable delivery frameworks, and long-term accountability.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4>What is needed</h4>
+              <ul>
+                <li>Cross-party agreement on core priorities</li>
+                <li>20–30 year programme horizons</li>
+                <li>Independent oversight and reporting</li>
+                <li>Stable regional implementation structures</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>What this avoids</h4>
+              <ul>
+                <li>Stop-start investment</li>
+                <li>Policy churn</li>
+                <li>Lost capability between cycles</li>
+                <li>Fragmented local delivery</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      roadmap: {
+        title: 'Outcomes & Roadmap',
+        subtitle: 'What success could look like over time.',
+        talking: [
+          'The value of this model is that it produces visible outcomes in stages. It does not need to do everything at once to begin making a difference.',
+          'In the short term, you would expect stronger youth pathways and more coordinated project starts. In the medium term, stronger workforce capability and better housing outcomes. In the long term, lower recovery costs and a more resilient society.',
+          'The key is to treat this as a national build programme, not a one-off initiative.'
+        ],
+        content: `
+          <div class="section-tag">What good looks like</div>
+          <h3>A staged model with practical benefits over time.</h3>
+          <p class="lead">This strategy is designed to produce results in phases. Early wins build public confidence. Longer-term results compound into stronger national resilience and wellbeing.</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Within 3–5 years</strong>
+              Reduced youth unemployment, stronger apprenticeship uptake, visible graduate pathways, early regional programme momentum.
+            </div>
+            <div class="timeline-item">
+              <strong>Within 5–10 years</strong>
+              Larger domestic workforce capability, reduced dependence on imported skills, improved housing quality, better infrastructure coverage.
+            </div>
+            <div class="timeline-item">
+              <strong>Within 10–20 years</strong>
+              Lower long-term disaster recovery costs, stronger regional economies, improved wellbeing, and infrastructure that is more fit for future climate risk.
+            </div>
+          </div>
+        `
+      }
+    };
+
+    const order = Object.keys(sections);
+    let currentSection = 'overview';
+    let talkingIndex = 0;
+
+    const navList = document.getElementById('navList');
+    const contentArea = document.getElementById('contentArea');
+    const mainTitle = document.getElementById('mainTitle');
+    const mainSubtitle = document.getElementById('mainSubtitle');
+    const talkingBox = document.getElementById('talkingBox');
+
+    function renderNav() {
+      navList.innerHTML = order.map(key => `
+        <button class="nav-btn ${key === currentSection ? 'active' : ''}" onclick="setSection('${key}')">
+          ${sections[key].title}
+        </button>
+      `).join('');
+    }
+
+    function renderContent() {
+      const section = sections[currentSection];
+      mainTitle.textContent = section.title;
+      mainSubtitle.textContent = section.subtitle;
+      contentArea.innerHTML = section.content;
+      renderTalking();
+      renderNav();
+    }
+
+    function renderTalking() {
+      const points = sections[currentSection].talking;
+      talkingBox.textContent = points[talkingIndex] || '';
+    }
+
+    function setSection(key) {
+      currentSection = key;
+      talkingIndex = 0;
+      renderContent();
+    }
+
+    function nextTalkingPoint() {
+      const points = sections[currentSection].talking;
+      talkingIndex = (talkingIndex + 1) % points.length;
+      renderTalking();
+    }
+
+    function prevTalkingPoint() {
+      const points = sections[currentSection].talking;
+      talkingIndex = (talkingIndex - 1 + points.length) % points.length;
+      renderTalking();
+    }
+
+    function cycleTalkingPoints() {
+      const points = sections[currentSection].talking;
+      talkingIndex = Math.floor(Math.random() * points.length);
+      renderTalking();
+    }
+
+    async function copyTalkingText() {
+      try {
+        navigator.clipboard.writeText(talkingBox.textContent).then(() => {
+          const original = talkingBox.textContent;
+          talkingBox.textContent = 'Copied to clipboard.';
+          setTimeout(() => {
+            talkingBox.textContent = original;
+          }, 1000);
+        });
+      } catch (e) {
+        alert('Clipboard copy is not available in this browser context.');
+      }
+    }
+
+    function updateFundingMix() {
+      const borrow = document.getElementById('borrowSlider');
+      const local = document.getElementById('localSlider');
+      const privateEl = document.getElementById('privateSlider');
+      const welfare = document.getElementById('welfareSlider');
+
+      if (!borrow || !local || !privateEl || !welfare) return;
+
+      const borrowVal = Number(borrow.value);
+      const localVal = Number(local.value);
+      const privateVal = Number(privateEl.value);
+      const welfareVal = Number(welfare.value);
+      const total = borrowVal + localVal + privateVal + welfareVal;
+
+      document.getElementById('borrowVal').textContent = `${borrowVal}%`;
+      document.getElementById('localVal').textContent = `${localVal}%`;
+      document.getElementById('privateVal').textContent = `${privateVal}%`;
+      document.getElementById('welfareVal').textContent = `${welfareVal}%`;
+      document.getElementById('fundingTotal').textContent = `Total: ${total}%`;
+
+      const status = document.getElementById('fundingStatus');
+      if (total === 100) {
+        status.textContent = 'Balanced example mix';
+      } else if (total < 100) {
+        status.textContent = 'Underfunded scenario — more funding would still be needed';
+      } else {
+        status.textContent = 'Over-allocated scenario — funding mix exceeds 100%';
+      }
+
+      document.getElementById('segBorrow').style.width = `${borrowVal}%`;
+      document.getElementById('segLocal').style.width = `${localVal}%`;
+      document.getElementById('segPrivate').style.width = `${privateVal}%`;
+      document.getElementById('segWelfare').style.width = `${welfareVal}%`;
+    }
+
+    function updateRoiMix() {
+      const cost = document.getElementById('costSlider');
+      const productivity = document.getElementById('productivitySlider');
+      const talent = document.getElementById('talentSlider');
+      const regional = document.getElementById('regionalSlider');
+
+      if (!cost || !productivity || !talent || !regional) return;
+
+      const costVal = Number(cost.value);
+      const productivityVal = Number(productivity.value);
+      const talentVal = Number(talent.value);
+      const regionalVal = Number(regional.value);
+      const total = costVal + productivityVal + talentVal + regionalVal;
+
+      document.getElementById('costVal').textContent = `${costVal}%`;
+      document.getElementById('productivityVal').textContent = `${productivityVal}%`;
+      document.getElementById('talentVal').textContent = `${talentVal}%`;
+      document.getElementById('regionalVal').textContent = `${regionalVal}%`;
+      document.getElementById('roiTotal').textContent = `Total: ${total}%`;
+
+      const status = document.getElementById('roiStatus');
+      if (total === 100) {
+        status.textContent = 'Balanced example ROI story';
+      } else if (total < 100) {
+        status.textContent = 'Conservative framing — some value is still not represented';
+      } else {
+        status.textContent = 'Expanded framing — value story may be overstated if not evidenced';
+      }
+
+      document.getElementById('segCost').style.width = `${costVal}%`;
+      document.getElementById('segProductivity').style.width = `${productivityVal}%`;
+      document.getElementById('segTalent').style.width = `${talentVal}%`;
+      document.getElementById('segRegional').style.width = `${regionalVal}%`;
+    }
+
+    renderContent();
+    updateFundingMix();
+    updateRoiMix();
+  </script>
+</body>
+</html>
+
